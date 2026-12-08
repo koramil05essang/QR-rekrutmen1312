@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Portal - Koramil 1312-05/Essang</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'military-dark': '#1a2e1e',
+                        'military-light': '#4a5d23',
+                        'military-accent': '#c2c95e',
+                    },
+                    backgroundImage: {
+                        'futuristic-pattern': "url('data:image/svg+xml,%3Csvg width=\\'60\\' height=\\'60\\' viewBox=\\'0 0 60 60\\' xmlns=\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\'none\\' fill-rule=\\'evenodd\\'%3E%3Cg fill=\\'%232b432a\\' fill-opacity=\\'0.4\\'%3E%3Cpath d=\\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .glow-text {
+            text-shadow: 0 0 12px rgba(194, 201, 94, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-military-dark via-green-900 to-black bg-futuristic-pattern min-h-screen flex items-center justify-center p-4 selection:bg-military-accent selection:text-military-dark relative overflow-hidden font-sans">
+
+    <!-- Efek Latar Glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-military-light rounded-full blur-[120px] opacity-30 pointer-events-none"></div>
+
+    <!-- POP-UP MODAL (GAMBAR QR CODE BESAR) -->
+    <div id="qrModal" class="fixed inset-0 bg-black/80 hidden z-[9999] items-center justify-center p-4 backdrop-blur-md cursor-pointer transition-all duration-300" onclick="closeQrModal()">
+        <div class="bg-gray-900 border-2 border-military-accent p-6 rounded-3xl shadow-2xl max-w-sm w-full flex flex-col items-center relative cursor-default transform transition-all scale-100" onclick="event.stopPropagation()">
+            
+            <!-- Tombol Tutup Silang -->
+            <button onclick="closeQrModal()" class="absolute top-3 right-4 text-gray-400 hover:text-red-500 font-bold text-2xl transition-colors">&times;</button>
+            
+            <h3 class="text-xl font-black text-white mb-1 uppercase tracking-wider text-center">Scan QR Code</h3>
+            <p class="text-xs text-military-accent font-semibold mb-5 text-center">Koramil 1312-05/Essang</p>
+            
+            <!-- Bingkai Gambar QR Besar -->
+            <div class="p-3 bg-white rounded-2xl border-4 border-military-accent shadow-[0_0_25px_rgba(194,201,94,0.3)] mb-4">
+                <img src="qrcode.png" alt="QR Code Besar" class="w-64 h-64 sm:w-72 sm:h-72 object-contain rounded-lg">
+            </div>
+            
+            <p class="text-xs text-gray-300 text-center font-medium leading-relaxed px-2">
+                Arahkan kamera HP Anda ke QR Code di atas untuk memindai akses portal secara langsung.
+            </p>
+            
+            <button onclick="closeQrModal()" class="mt-5 w-full py-3 bg-military-light hover:bg-military-dark text-white font-bold text-xs rounded-xl uppercase tracking-wider shadow-md border border-military-accent/40 transition">
+                Tutup Tampilan
+            </button>
+        </div>
+    </div>
+
+    <!-- KARTU UTAMA HALAMAN -->
+    <main class="glass-panel rounded-3xl w-full max-w-md p-8 text-center flex flex-col items-center relative z-10 my-auto">
+        
+        <!-- JUDUL HALAMAN -->
+        <h1 class="text-3xl md:text-4xl font-black text-white tracking-wider glow-text mb-1 uppercase font-serif">KORAMIL 1312-05</h1>
+        <h2 class="text-xl font-bold text-military-accent tracking-[0.3em] mb-6">ESSANG</h2>
+
+        <div class="w-full border-t border-military-accent/30 mb-6"></div>
+
+        <!-- GAMBAR QR CODE UTAMA (KLIK UNTUK MEMPERBESAR) -->
+        <div onclick="openQrModal()" title="Klik untuk memperbesar QR Code" class="w-40 h-40 sm:w-44 sm:h-44 rounded-2xl bg-white border-4 border-military-accent overflow-hidden shadow-[0_0_25px_rgba(194,201,94,0.4)] cursor-pointer transition-transform duration-300 hover:scale-105 p-2 flex items-center justify-center group mb-4">
+            <img src="qrcode.png" alt="QR Code Koramil Essang" class="w-full h-full object-contain rounded-md group-hover:opacity-90">
+        </div>
+
+        <!-- TEKS PETUNJUK -->
+        <div onclick="openQrModal()" class="flex items-center justify-center gap-2 bg-black/50 px-4 py-2 rounded-xl border border-military-accent/50 cursor-pointer hover:bg-black/70 transition-all shadow-[0_0_15px_rgba(194,201,94,0.2)]">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-military-accent animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <span class="text-xs text-military-accent font-bold tracking-wider uppercase">Klik QR untuk memperbesar</span>
+        </div>
+
+    </main>
+
+    <!-- JAVASCRIPT POP-UP CONTROL -->
+    <script>
+        function openQrModal() {
+            const modal = document.getElementById('qrModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQrModal() {
+            const modal = document.getElementById('qrModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // Menutup modal saat menekan tombol Escape di keyboard
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeQrModal();
+            }
+        });
+    </script>
+</body>
+</html>
